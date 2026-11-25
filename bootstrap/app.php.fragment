@@ -1,0 +1,14 @@
+// Añade este bloque al archivo bootstrap/app.php existente,
+// dentro de ->withMiddleware(function (Middleware $middleware): void { ... }).
+
+use App\Http\Middleware\CheckAuth;
+use App\Http\Middleware\CheckAdmin;
+use App\Http\Middleware\CheckAge;
+use Illuminate\Foundation\Configuration\Middleware;
+
+// Dentro de withMiddleware:
+$middleware->alias([
+    'check.auth' => CheckAuth::class,
+    'check.admin' => CheckAdmin::class,
+    'check.age' => CheckAge::class,
+]);

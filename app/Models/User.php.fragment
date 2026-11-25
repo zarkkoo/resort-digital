@@ -1,0 +1,18 @@
+// Integra estos campos en el modelo User existente (no sustituyas el resto del modelo).
+protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'is_admin',
+    'age',
+];
+
+protected function casts(): array
+{
+    return [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'is_admin' => 'boolean',
+        'age' => 'integer',
+    ];
+}
